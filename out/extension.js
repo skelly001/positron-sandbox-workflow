@@ -409,7 +409,7 @@ async function openBothFolders() {
     const scriptUri = vscode.Uri.file(scriptFolder);
     const dataUri = vscode.Uri.file(dataFolder);
     // Generate names for the folders
-    const scriptName = relativePath === '.' ? 'Script Sandbox' : `Script: ${relativePath}`;
+    const scriptName = relativePath === '.' ? 'Script Sandbox' : `Scripts: ${relativePath}`;
     const dataName = relativePath === '.' ? 'Data Sandbox' : `Data: ${relativePath}`;
     // Check if folders are already in workspace
     let scriptFolderIndex = -1;
