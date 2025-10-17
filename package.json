@@ -1,0 +1,95 @@
+{
+  "name": "positron-sandbox-workflow",
+  "displayName": "Positron Sandbox Workflow",
+  "description": "Collaborative data science workflow for R scripts and data sandboxes",
+  "version": "0.1.5",
+  "publisher": "pnnl",
+  "engines": {
+    "vscode": "^1.74.0",
+    "positron": "^2025.6.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:r"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "positron-sandbox.switchDirectory",
+        "title": "Sandbox: Switch Script ↔ Data Directory"
+      },
+      {
+        "command": "positron-sandbox.syncFolders",
+        "title": "Sandbox: Synchronize Folder Structure"
+      },
+      {
+        "command": "positron-sandbox.selectProject",
+        "title": "Sandbox: Select Project"
+      },
+      {
+        "command": "positron-sandbox.goToData",
+        "title": "Sandbox: Go to Data Directory"
+      },
+      {
+        "command": "positron-sandbox.goToScript",
+        "title": "Sandbox: Go to Script Directory"
+      },
+      {
+        "command": "positron-sandbox.openBothFolders",
+        "title": "Sandbox: Open Both Script & Data Folders in Workspace"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "positron-sandbox.switchDirectory",
+        "key": "ctrl+alt+d",
+        "mac": "cmd+alt+d",
+        "when": "editorLangId == r"
+      },
+      {
+        "command": "positron-sandbox.syncFolders",
+        "key": "ctrl+alt+y",
+        "mac": "cmd+alt+y"
+      },
+      {
+        "command": "positron-sandbox.openBothFolders",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b"
+      }
+    ],
+    "configuration": {
+      "title": "Positron Sandbox Workflow",
+      "properties": {
+        "positron.sandbox.scriptPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the R script sandbox (git-tracked)"
+        },
+        "positron.sandbox.dataPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the data sandbox (OneDrive-shared)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "@vscode/vsce package",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.74.0",
+    "@vscode/vsce": "^2.24.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@posit-dev/positron": "^0.1.0"
+  }
+}

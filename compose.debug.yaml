@@ -1,0 +1,6 @@
+services:
+  positronsandboxworkflow:
+    image: positronsandboxworkflow
+    build:
+      context: .
+      dockerfile: ./Dockerfile
